@@ -1,0 +1,30 @@
+{% load i18n %}
+<div class="bg-green-50 border border-green-200 rounded-xl p-5">
+  <p class="text-sm font-medium text-green-800 mb-3">{% trans "✓ Link created!" %}</p>
+
+  <div class="flex items-center gap-2 bg-white border border-green-200 rounded-lg px-4 py-3">
+    <span id="short-url" class="flex-1 text-sm text-gray-800 font-mono truncate">
+      {{ request.scheme }}://{{ request.get_host }}/{{ link.short_code }}/
+    </span>
+    <button
+      data-label-copy="{% trans 'Copy' %}"
+      data-label-copied="{% trans 'Copied!' %}"
+      onclick="navigator.clipboard.writeText(document.getElementById('short-url').textContent.trim()).then(() => { const c = this.dataset.labelCopied; const o = this.dataset.labelCopy; this.textContent = c; setTimeout(() => this.textContent = o, 2000); })"
+      class="text-xs font-medium text-indigo-600 hover:text-indigo-800 whitespace-nowrap transition-colors">
+      {% trans "Copy" %}
+    </button>
+  </div>
+
+  <div class="mt-4 flex gap-4 text-sm">
+    <a href="{% url 'dashboard' link.short_code %}"
+       class="text-indigo-600 hover:text-indigo-800 font-medium">
+      {% trans "View analytics →" %}
+    </a>
+    <a href="/{{ link.short_code }}/"
+       target="_blank"
+       rel="noopener"
+       class="text-gray-500 hover:text-gray-700">
+      {% trans "Test link ↗" %}
+    </a>
+  </div>
+</div>

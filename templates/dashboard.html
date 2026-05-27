@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with code=link.short_code %}{{ code }} — Analytics — SnapLink{% endblocktrans %}{% endblock %}
+
+{% block content %}
+
+{# ── Link info ───────────────────────────────────────────────────────────── #}
+<div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 mb-8">
+  <div class="flex items-start justify-between gap-4">
+    <div class="min-w-0">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">{% trans "Short link" %}</p>
+      <a href="/{{ link.short_code }}/"
+         target="_blank"
+         rel="noopener"
+         class="text-indigo-600 font-semibold text-lg hover:underline">
+        {{ request.scheme }}://{{ request.get_host }}/{{ link.short_code }}/
+      </a>
+      <p class="text-sm text-gray-400 mt-1 truncate" title="{{ link.original_url }}">
+        → {{ link.original_url|truncatechars:80 }}
+      </p>
+    </div>
+    <div class="text-right shrink-0">
+      <p class="text-3xl font-bold text-gray-900">{{ link.total_clicks }}</p>
+      <p class="text-xs text-gray-400 mt-0.5">{% trans "total clicks" %}</p>
+    </div>
+  </div>
+</div>
+
+{# ── Clicks by day — line chart ──────────────────────────────────────────── #}
+<div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 mb-6">
+  <h2 class="text-sm font-semibold text-gray-700 mb-4">{% trans "Clicks by day" %}</h2>
+  {% if clicks_by_day %}
+    <canvas id="clicksChart" height="80"></canvas>
+  {% else %}
+    <p class="text-sm text-gray-400">{% trans "No data yet." %}</p>
+  {% endif %}
+</div>
+
+{# ── Country + Device charts ─────────────────────────────────────────────── #}
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+
+  <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">
+    <h2 class="text-sm font-semibold text-gray-700 mb-4">{% trans "By country" %}</h2>
+    {% if clicks_by_country %}
+      <canvas id="countryChart"></canvas>
+    {% else %}
+      <p class="text-sm text-gray-400">{% trans "No data yet." %}</p>
+    {% endif %}
+  </div>
+
+  <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">
+    <h2 class="text-sm font-semibold text-gray-700 mb-4">{% trans "By device" %}</h2>
+    {% if clicks_by_device %}
+      <canvas id="deviceChart"></canvas>
+    {% else %}
+      <p class="text-sm text-gray-400">{% trans "No data yet." %}</p>
+    {% endif %}
+  </div>
+
+</div>
+
+{# ── Recent clicks table (HTMX auto-refresh) ────────────────────────────── #}
+<div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-sm font-semibold text-gray-700">{% trans "Recent clicks" %}</h2>
+    <span class="text-xs text-gray-400">{% trans "refreshes every 10 s" %}</span>
+  </div>
+  <div hx-get="{% url 'click_table' link.short_code %}"
+       hx-trigger="every 10s"
+       hx-swap="innerHTML">
+    {% include "partials/click_table.html" %}
+  </div>
+</div>
+
+{# ── Chart.js init ───────────────────────────────────────────────────────── #}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const palette = [
+    '#6366f1', '#8b5cf6', '#ec4899', '#f59e0b',
+    '#10b981', '#3b82f6', '#f97316', '#14b8a6',
+  ];
+
+  // ── Line: clicks by day ──────────────────────────────────────────────────
+  const dayCtx = document.getElementById('clicksChart');
+  if (dayCtx) {
+    new Chart(dayCtx, {
+      type: 'line',
+      data: {
+        labels: [{% for r in clicks_by_day %}"{{ r.date }}"{% if not forloop.last %}, {% endif %}{% endfor %}],
+        datasets: [{
+          label: "{% trans 'Clicks' %}",
+          data: [{% for r in clicks_by_day %}{{ r.count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+          borderColor: '#6366f1',
+          backgroundColor: 'rgba(99,102,241,0.08)',
+          borderWidth: 2,
+          pointRadius: 4,
+          fill: true,
+          tension: 0.3,
+        }],
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 } },
+          x: { grid: { display: false } },
+        },
+      },
+    });
+  }
+
+  // ── Pie: by country ──────────────────────────────────────────────────────
+  const countryCtx = document.getElementById('countryChart');
+  if (countryCtx) {
+    new Chart(countryCtx, {
+      type: 'pie',
+      data: {
+        labels: [{% for r in clicks_by_country %}"{{ r.country|default:'Unknown' }}"{% if not forloop.last %}, {% endif %}{% endfor %}],
+        datasets: [{
+          data: [{% for r in clicks_by_country %}{{ r.count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+          backgroundColor: palette,
+        }],
+      },
+      options: {
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+      },
+    });
+  }
+
+  // ── Doughnut: by device ──────────────────────────────────────────────────
+  const deviceCtx = document.getElementById('deviceChart');
+  if (deviceCtx) {
+    new Chart(deviceCtx, {
+      type: 'doughnut',
+      data: {
+        labels: [{% for r in clicks_by_device %}"{{ r.device_type }}"{% if not forloop.last %}, {% endif %}{% endfor %}],
+        datasets: [{
+          data: [{% for r in clicks_by_device %}{{ r.count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+          backgroundColor: palette,
+        }],
+      },
+      options: {
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+        cutout: '60%',
+      },
+    });
+  }
+
+});
+</script>
+
+{% endblock %}

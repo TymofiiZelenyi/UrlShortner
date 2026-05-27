@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SnapLink\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-26 13:56+0000\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: templates/dashboard.html:4
+#, python-format
+msgid "%(code)s — Analytics — SnapLink"
+msgstr "%(code)s — Аналитика — SnapLink"
+
+#: templates/dashboard.html:12
+msgid "Short link"
+msgstr "Короткая ссылка"
+
+#: templates/dashboard.html:25
+msgid "total clicks"
+msgstr "всего кликов"
+
+#: templates/dashboard.html:32
+msgid "Clicks by day"
+msgstr "Клики по дням"
+
+#: templates/dashboard.html:36 templates/dashboard.html:48
+#: templates/dashboard.html:57
+msgid "No data yet."
+msgstr "Данных пока нет."
+
+#: templates/dashboard.html:44
+msgid "By country"
+msgstr "По странам"
+
+#: templates/dashboard.html:53
+msgid "By device"
+msgstr "По устройствам"
+
+#: templates/dashboard.html:66
+msgid "Recent clicks"
+msgstr "Последние клики"
+
+#: templates/dashboard.html:67
+msgid "refreshes every 10 s"
+msgstr "обновляется каждые 10 с"
+
+#: templates/dashboard.html:93
+msgid "Clicks"
+msgstr "Клики"
+
+#: templates/home.html:4
+msgid "SnapLink — Shorten your link"
+msgstr "SnapLink — Сократи ссылку"
+
+#: templates/home.html:8
+msgid "Shorten your link"
+msgstr "Сократи ссылку"
+
+#: templates/home.html:9
+msgid "Paste a long URL and get a short link instantly."
+msgstr "Вставьте длинный URL и получите короткую ссылку мгновенно."
+
+#: templates/home.html:27
+msgid "Shorten"
+msgstr "Сократить"
+
+#: templates/home.html:31
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: templates/partials/click_table.html:6
+msgid "Time"
+msgstr "Время"
+
+#: templates/partials/click_table.html:7
+msgid "Country"
+msgstr "Страна"
+
+#: templates/partials/click_table.html:8
+msgid "Device"
+msgstr "Устройство"
+
+#: templates/partials/click_table.html:9
+msgid "Browser"
+msgstr "Браузер"
+
+#: templates/partials/click_table.html:15
+#, python-format
+msgid "%(ago)s ago"
+msgstr "%(ago)s назад"
+
+#: templates/partials/click_table.html:32
+msgid "No clicks yet."
+msgstr "Кликов пока нет."
+
+#: templates/partials/link_created.html:3
+msgid "✓ Link created!"
+msgstr "✓ Ссылка создана!"
+
+#: templates/partials/link_created.html:10
+#: templates/partials/link_created.html:14
+msgid "Copy"
+msgstr "Копировать"
+
+#: templates/partials/link_created.html:11
+msgid "Copied!"
+msgstr "Скопировано!"
+
+#: templates/partials/link_created.html:21
+msgid "View analytics →"
+msgstr "Смотреть аналитику →"
+
+#: templates/partials/link_created.html:27
+msgid "Test link ↗"
+msgstr "Проверить ссылку ↗"

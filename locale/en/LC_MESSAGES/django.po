@@ -1,0 +1,126 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-26 13:56+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: templates/dashboard.html:4
+#, python-format
+msgid "%(code)s — Analytics — SnapLink"
+msgstr ""
+
+#: templates/dashboard.html:12
+msgid "Short link"
+msgstr ""
+
+#: templates/dashboard.html:25
+msgid "total clicks"
+msgstr ""
+
+#: templates/dashboard.html:32
+msgid "Clicks by day"
+msgstr ""
+
+#: templates/dashboard.html:36 templates/dashboard.html:48
+#: templates/dashboard.html:57
+msgid "No data yet."
+msgstr ""
+
+#: templates/dashboard.html:44
+msgid "By country"
+msgstr ""
+
+#: templates/dashboard.html:53
+msgid "By device"
+msgstr ""
+
+#: templates/dashboard.html:66
+msgid "Recent clicks"
+msgstr ""
+
+#: templates/dashboard.html:67
+msgid "refreshes every 10 s"
+msgstr ""
+
+#: templates/dashboard.html:93
+msgid "Clicks"
+msgstr ""
+
+#: templates/home.html:4
+msgid "SnapLink — Shorten your link"
+msgstr ""
+
+#: templates/home.html:8
+msgid "Shorten your link"
+msgstr ""
+
+#: templates/home.html:9
+msgid "Paste a long URL and get a short link instantly."
+msgstr ""
+
+#: templates/home.html:27
+msgid "Shorten"
+msgstr ""
+
+#: templates/home.html:31
+msgid "Loading…"
+msgstr ""
+
+#: templates/partials/click_table.html:6
+msgid "Time"
+msgstr ""
+
+#: templates/partials/click_table.html:7
+msgid "Country"
+msgstr ""
+
+#: templates/partials/click_table.html:8
+msgid "Device"
+msgstr ""
+
+#: templates/partials/click_table.html:9
+msgid "Browser"
+msgstr ""
+
+#: templates/partials/click_table.html:15
+#, python-format
+msgid "%(ago)s ago"
+msgstr ""
+
+#: templates/partials/click_table.html:32
+msgid "No clicks yet."
+msgstr ""
+
+#: templates/partials/link_created.html:3
+msgid "✓ Link created!"
+msgstr ""
+
+#: templates/partials/link_created.html:10
+#: templates/partials/link_created.html:14
+msgid "Copy"
+msgstr ""
+
+#: templates/partials/link_created.html:11
+msgid "Copied!"
+msgstr ""
+
+#: templates/partials/link_created.html:21
+msgid "View analytics →"
+msgstr ""
+
+#: templates/partials/link_created.html:27
+msgid "Test link ↗"
+msgstr ""

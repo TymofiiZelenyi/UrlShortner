@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "SnapLink — Shorten your link" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">{% trans "Shorten your link" %}</h1>
+  <p class="text-gray-500 mb-8">{% trans "Paste a long URL and get a short link instantly." %}</p>
+
+  <form hx-post="{% url 'home' %}"
+        hx-target="#result"
+        hx-swap="innerHTML"
+        hx-indicator="#spinner"
+        class="flex gap-3">
+    {% csrf_token %}
+    <input
+      type="url"
+      name="original_url"
+      placeholder="https://example.com/very/long/url"
+      required
+      class="flex-1 rounded-lg border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+    >
+    <button
+      type="submit"
+      class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors">
+      {% trans "Shorten" %}
+    </button>
+  </form>
+
+  <span id="spinner" class="htmx-indicator mt-4 block text-sm text-gray-400">{% trans "Loading…" %}</span>
+
+  <div id="result" class="mt-6"></div>
+</div>
+{% endblock %}

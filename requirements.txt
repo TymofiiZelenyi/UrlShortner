@@ -1,0 +1,7 @@
+Django>=5.0
+psycopg2-binary
+django-environ
+django-user-agents
+requests
+gunicorn
+ruff
