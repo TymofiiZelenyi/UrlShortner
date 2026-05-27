@@ -6,10 +6,6 @@ Built with Django 5, HTMX, and Chart.js — no JavaScript framework required.
 
 ---
 
-## Screenshots
-
-> Save screenshot files into `docs/screenshots/` using the exact filenames below.
-> Recommended width: **1440px** (desktop) / **390px** (mobile). PNG preferred.
 
 ### Landing page
 
